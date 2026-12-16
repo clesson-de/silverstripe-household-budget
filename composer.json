@@ -17,6 +17,7 @@
         }
     ],
     "require": {
+        "php": "^8.3",
         "silverstripe/framework": "^6",
         "silverstripe/admin": "^3",
         "clesson-de/silverstripe-contacts": "^1",
