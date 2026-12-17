@@ -68,7 +68,7 @@ final class HouseholdBudgetForecastSettingsField extends FormField
     public function saveInto(DataObjectInterface $record): void
     {
         if (!$record instanceof HouseholdBudget || !$record->canEdit(Security::getCurrentUser())) {
-            throw new InvalidArgumentException('Forecast settings can only be saved by the household owner.');
+            throw new InvalidArgumentException('Forecast settings can only be saved by the budget owner.');
         }
         if (!$this->validSelection()) {
             throw new InvalidArgumentException('Forecast settings contain an invalid account selection.');

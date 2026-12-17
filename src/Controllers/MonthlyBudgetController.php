@@ -25,7 +25,7 @@ use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 
 /**
- * Renders the signed-in member's monthly household budget summary.
+ * Renders the signed-in member's monthly budget summary.
  *
  * @package Clesson\Silverstripe\HouseholdBudget
  * @subpackage Controllers

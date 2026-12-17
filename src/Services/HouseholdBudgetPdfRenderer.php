@@ -46,10 +46,10 @@ final class HouseholdBudgetPdfRenderer
     private function document(): HouseholdBudgetPdfDocument
     {
         $pdf = new HouseholdBudgetPdfDocument();
-        $pdf->SetCreator('Silverstripe Household Budget');
+        $pdf->SetCreator('Silverstripe Budget Planning');
         $pdf->SetTitle(_t(
             'Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportViewData.REPORT_TITLE',
-            'Household budget report'
+            'Budget report'
         ));
         $pdf->SetMargins(15, 15, 15);
         $pdf->SetAutoPageBreak(true, 15);

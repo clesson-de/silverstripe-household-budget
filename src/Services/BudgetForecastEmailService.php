@@ -67,7 +67,7 @@ final class BudgetForecastEmailService
         $email->text($text);
         $email->addAttachmentFromData(
             (new HouseholdBudgetPdfRenderer())->render($forecast->report),
-            'household-forecast-' . $forecast->report->period->startMonth . '.pdf',
+            'budget-forecast-' . $forecast->report->period->startMonth . '.pdf',
             'application/pdf'
         );
         return $email;

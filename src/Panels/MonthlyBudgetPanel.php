@@ -10,7 +10,7 @@ use SilverStripe\Core\Config\Configurable;
 use InvalidArgumentException;
 
 /**
- * Dashboard panel showing the current year's household budget by month.
+ * Dashboard panel showing the current year's budget by month.
  *
  * @package Clesson\Silverstripe\HouseholdBudget
  * @subpackage Panels
@@ -44,7 +44,7 @@ class MonthlyBudgetPanel extends DashboardPanel
      */
     public function getTitle(): string
     {
-        return _t(__CLASS__ . '.TITLE', 'Monthly household budget');
+        return _t(__CLASS__ . '.TITLE', 'Monthly budget overview');
     }
 
     /**

@@ -1,13 +1,13 @@
-# Household Budget
+# Budget Planning
 
 `clesson-de/silverstripe-household-budget` is a **Silverstripe CMS application
-for personal household planning**, not a frontend presentation module. It adds
+for personal budget planning**, not a frontend presentation module. It adds
 a dedicated CMS section where each member maintains their own recurring income,
 expenses and transfers across linked bank accounts.
 
 The module answers questions such as: What costs are planned next month? How do
-income and expenses develop throughout the year? What is the normal monthly
-household need? Which irregular expenses explain an expensive month?
+income and expenses develop throughout the year? What is the regular monthly
+need? Which irregular expenses explain an expensive month?
 
 It does not provide public pages, bank imports, actual transactions, account
 balances or payment execution. All views, PDFs and forecasts use **currently
@@ -96,10 +96,10 @@ admin assets; no separate frontend build is required for normal installation.
 For each participating member:
 
 1. Grant the required CMS access and `CMS_ACCESS_HOUSEHOLD_BUDGET`
-   (“Access household budget”).
+   (“Access budget planning”).
 2. Link the member account to a contact through the contacts module.
 3. Assign at least one bank account to that contact.
-4. Open the household budget CMS section; its private workspace is created on
+4. Open the budget planning CMS section; its private workspace is created on
    first access.
 
 Account ownership is resolved through `$member->Contact()->ID` and the bank
@@ -117,17 +117,17 @@ original dates; later builds do not restore deliberately cleared bounds.
 
 | Actor / record | Access |
 | --- | --- |
-| Member with household CMS access | Their own workspace, bookings, linked bank accounts and reports. |
+| Member with budget planning CMS access | Their own workspace, bookings, linked bank accounts and reports. |
 | Booking owner | View, edit and delete their own bookings. |
 | Workspace owner | Edit their own account forecast settings; the workspace itself cannot be deleted through the module. |
 | Other members, including administrators | No owner override for another member's workspace, bookings or personal forecast settings. |
 | Delivery record owner | Read-only access to their own technical delivery status; no CMS creation, editing or deletion. |
 | Configured ADMIN technical member | Run the central task, which explicitly processes each opted-in recipient's data and updates technical delivery records. |
-| Anonymous visitors | No household dashboard or report access. |
+| Anonymous visitors | No budget dashboard or report access. |
 
-`ADMIN` is not a shared-household feature. The central task's privileged
+`ADMIN` is not a shared-budget feature. The central task's privileged
 processing is a deliberate exception for automated delivery, not a UI permission
-to browse other households.
+to browse other members' budgets.
 
 These are **application-level access rules**, not encryption against hosting
 operators. Administrators with database, filesystem, application-code, backup
@@ -135,7 +135,7 @@ or mail-server access can access data through those systems. Developers must
 preserve owner/account filters in custom code: raw ORM queries do not
 automatically enforce `canView()`.
 
-PDF downloads require authentication, household CMS permission, POST, valid
+PDF downloads require authentication, budget planning CMS permission, POST, valid
 SecurityToken and own account IDs. They use private no-store responses and
 are not saved as public assets. Email attachments are also generated in memory,
 but copies will exist in the configured mail infrastructure and recipient's
@@ -158,7 +158,7 @@ day-based proration or automatic spreading of annual charges.
 | `EXCEPTIONAL` | Exceptional expenses | Yes. |
 | `TRANSFER` | Transfers / reserves | No; shown separately. |
 
-Balance = income minus all four expense types. Normal household need =
+Balance = income minus all four expense types. Regular monthly need =
 `FIXED + VARIABLE + PERIODIC`, divided by **all calendar months** in the selected
 period, including empty months. Average total costs additionally include
 `EXCEPTIONAL`. Transfers remain neutral everywhere and use blue `#2093e5`.
@@ -226,7 +226,7 @@ After:
 Clesson\Silverstripe\HouseholdBudget\Tasks\MonthlyBudgetForecastTask:
   cli_user_email: 'existing-admin-member@example.org'
 SilverStripe\Control\Email\Email:
-  admin_email: 'household@example.org'
+  admin_email: 'budget@example.org'
 ```
 
 Replace example addresses with deployment values. Flush configuration after
@@ -250,13 +250,13 @@ created or enabled automatically.
 Actual sending takes place **only on the last calendar day**. Other dates
 produce no forecast mail. After midnight there is no catch-up, even following
 outages. The task requires ADMIN authorization; the recipient must still have
-household access, a valid email, active settings and a valid own account scope.
+budget planning access, a valid email, active settings and a valid own account scope.
 Eligibility and the date window are checked again before transport handoff.
 
 ### Delivery states and failure handling
 
 Unique delivery records and atomic, token-checked claims prevent concurrent
-processing of the same household/month/account scope. Successful variants
+processing of the same budget/month/account scope. Successful variants
 are not resent merely because a task reruns or bookings change.
 
 `Accepted by transport` means mail-transport acceptance, not guaranteed delivery

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\HouseholdBudget\Constants;
 
 /**
- * Central field and relation identifiers used by household budget entries.
+ * Central field and relation identifiers used by budget entries.
  *
  * @package Clesson\Silverstripe\HouseholdBudget
  * @subpackage Constants

@@ -107,7 +107,7 @@ final class BudgetReportViewData
     private function overviewMetadata(HouseholdBudgetReport $report): array
     {
         return [
-            'Title' => $this->label('REPORT_TITLE', 'Household budget report'),
+            'Title' => $this->label('REPORT_TITLE', 'Budget report'),
             'Period' => $this->periodLabel($report->period),
             'Created' => $this->dateLabel($report->createdAt),
             'Accounts' => implode(', ', $report->accountLabels),
@@ -150,9 +150,9 @@ final class BudgetReportViewData
             'CreatedLabel' => $this->label('CREATED_ON', 'Created on'),
             'AccountsLabel' => $this->label('SELECTED_ACCOUNTS', 'Selected accounts'),
             'IncomeLabel' => $this->label('INCOME', 'Income'),
-            'ExpenseLabel' => $this->label('TOTAL_EXPENSES', 'Planned household costs'),
+            'ExpenseLabel' => $this->label('TOTAL_EXPENSES', 'Planned costs'),
             'BalanceLabel' => $this->label('BALANCE', 'Surplus / deficit'),
-            'NormalAverageLabel' => $this->label('NORMAL_AVERAGE', 'Normal monthly household need'),
+            'NormalAverageLabel' => $this->label('NORMAL_AVERAGE', 'Regular monthly need'),
             'TotalAverageLabel' => $this->label('TOTAL_AVERAGE', 'Average monthly costs including exceptional items'),
             'ExceptionalLabel' => $this->label('EXCEPTIONAL', 'Exceptional costs'),
             'TransferLabel' => $this->label('TRANSFERS', 'Transfers / reserves'),

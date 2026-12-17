@@ -22,7 +22,7 @@ final class HouseholdBudgetPermission
      */
     public static function options(): array
     {
-        return [self::ACCESS => _t(__CLASS__ . '.ACCESS', 'Access household budget')];
+        return [self::ACCESS => _t(__CLASS__ . '.ACCESS', 'Access budget planning')];
     }
 
     /**

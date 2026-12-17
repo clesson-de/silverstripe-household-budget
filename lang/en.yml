@@ -76,13 +76,13 @@ en:
     DECEMBER: 'December'
 
   Clesson\Silverstripe\HouseholdBudget\Admins\HouseholdBudgetDashboardAdmin:
-    MENUTITLE: 'Household budget'
-    ACCESS: 'Access household budget'
+    MENUTITLE: 'Budget planning'
+    ACCESS: 'Access budget planning'
     PERMISSION_CATEGORY: 'CMS Access'
 
   Clesson\Silverstripe\HouseholdBudget\Models\HouseholdBudget:
-    SINGULARNAME: 'Household budget'
-    PLURALNAME: 'Household budgets'
+    SINGULARNAME: 'Budget plan'
+    PLURALNAME: 'Budget plans'
     TITLE: 'Title'
     DASHBOARD: 'Dashboard'
     ENTRIES: 'Budget entries'
@@ -90,8 +90,8 @@ en:
     MONTHLY_DETAILS_HINT_TITLE: 'Using the monthly details'
     MONTHLY_DETAILS_HINT: 'Review the planned income, expenses and balance for one month. Select a year, month and the accounts to include; the view updates automatically. Income and expenses are listed separately with their totals. Transfers are shown separately and do not affect the balance. These are planned bookings, not actual account transactions or balances. To add or change bookings, open Administration → Budget entries.'
     REPORT: 'Report / PDF'
-    REPORT_HINT_TITLE: 'Creating a household report'
-    REPORT_HINT: 'Create a PDF overview of income, household costs, balance, monthly development and cost categories. Select a start and end month; both months are included, and the period may span multiple years. Then select at least one of your linked accounts and click "Download household report". All accounts are initially selected. The PDF is downloaded directly; you do not need to save the CMS form. Transfers are shown separately and do not affect costs or balance. Reports use the currently recorded planned bookings, including for past periods, not actual bank transactions or account balances.'
+    REPORT_HINT_TITLE: 'Creating a budget report'
+    REPORT_HINT: 'Create a PDF overview of income, costs, balance, monthly development and cost categories. Select a start and end month; both months are included, and the period may span multiple years. Then select at least one of your linked accounts and click "Download budget report". All accounts are initially selected. The PDF is downloaded directly; you do not need to save the CMS form. Transfers are shown separately and do not affect costs or balance. Reports use the currently recorded planned bookings, including for past periods, not actual bank transactions or account balances.'
     FORECAST_EMAILS_ENABLED: 'Enable monthly forecast emails'
     COMBINED_FORECAST_EMAIL_ENABLED: 'Send one forecast for all my accounts'
     ADMINISTRATION: 'Administration'
@@ -102,18 +102,18 @@ en:
     SETTINGS_HINT: 'Enable monthly forecast emails with the main switch, then select the accounts for which you want a separate email. You can also enable an additional forecast for all your linked accounts, independently of the individual selections. All emails go only to the email address in your user account and include a matching PDF. Save the CMS form to apply your settings. Turning off the main switch pauses all emails without clearing your selections. When the technical task is configured and running, emails are sent only on the last calendar day in the application time zone and describe the next month; there is no later catch-up. Forecasts use your current planned bookings, not actual account balances. The delivery overview below shows recent results; an accepted email is not a guarantee of delivery, and uncertain attempts are not retried automatically.'
     EMAIL_FORECASTS: 'Email forecasts'
     SIGN_IN_REQUIRED: 'You must be signed in.'
-    OWNER_REQUIRED: 'A household budget requires an owner.'
+    OWNER_REQUIRED: 'A budget plan requires an owner.'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\HouseholdBudgetPermission:
-    ACCESS: 'Access household budget'
+    ACCESS: 'Access budget planning'
 
   Clesson\Silverstripe\HouseholdBudget\Forms\HouseholdBudgetReportField:
-    TITLE: 'Household budget report'
-    DESCRIPTION: 'Create a private PDF from your recorded household budget bookings.'
+    TITLE: 'Budget report'
+    DESCRIPTION: 'Create a private PDF from your recorded budget bookings.'
     START_MONTH: 'Start month'
     END_MONTH: 'End month'
     ACCOUNTS: 'Bank accounts'
-    DOWNLOAD: 'Download household report'
+    DOWNLOAD: 'Download budget report'
     NO_ACCOUNTS: 'Link a bank account to your contact before creating a report.'
     SELECT_ACCOUNT_ERROR: 'Select at least one bank account.'
     INVALID_RANGE: 'Enter a valid inclusive month range.'
@@ -121,7 +121,7 @@ en:
     PROCESSING: 'Creating PDF...'
 
   Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportViewData:
-    REPORT_TITLE: 'Household budget report'
+    REPORT_TITLE: 'Budget report'
     PERIOD: 'Period'
     CREATED_ON: 'Created on'
     SELECTED_ACCOUNTS: 'Selected accounts'
@@ -129,9 +129,9 @@ en:
     AVERAGE_NOTE: 'Averages include every selected calendar month. Periodic bookings are counted in their selected month, not prorated.'
     PERIODIC_NOTE: 'Periodic items are counted in the selected month; they are not necessarily monthly.'
     INCOME: 'Income'
-    TOTAL_EXPENSES: 'Planned household costs'
+    TOTAL_EXPENSES: 'Planned costs'
     BALANCE: 'Surplus / deficit'
-    NORMAL_AVERAGE: 'Normal monthly household need'
+    NORMAL_AVERAGE: 'Regular monthly need'
     TOTAL_AVERAGE: 'Average monthly costs including exceptional items'
     EXCEPTIONAL: 'Exceptional costs'
     TRANSFERS: 'Transfers / reserves'
@@ -166,7 +166,7 @@ en:
     INVALID_ACCOUNTS: 'Select valid bank accounts linked to your profile.'
 
   Clesson\Silverstripe\HouseholdBudget\Panels\MonthlyBudgetPanel:
-    TITLE: 'Monthly household budget'
+    TITLE: 'Monthly budget overview'
 
   Clesson\Silverstripe\HouseholdBudget\Controllers\MonthlyBudgetController:
     YEAR: 'Year'
@@ -191,7 +191,7 @@ en:
     RANKING_LOAD_ERROR: 'Could not load the annual ranking. Previous values remain visible.'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\BudgetForecastField:
-    HOUSEHOLD_BUDGET: 'Household budget'
+    HOUSEHOLD_BUDGET: 'Budget plan'
     ACCOUNT: 'Bank account'
     ENABLED: 'Enabled'
     FORECAST_EMAILS_ENABLED: 'Monthly forecast emails'
@@ -228,7 +228,7 @@ en:
     NO_BOOKINGS: 'No bookings are recorded for this month'
     VARIABLE_CHECK: 'Review variable bookings'
     VARIABLE_INSUFFICIENT: 'Variable bookings alone do not cover the deficit'
-    TRANSFERS_NEUTRAL: 'Transfers are not household costs'
+    TRANSFERS_NEUTRAL: 'Transfers are not costs'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\BudgetForecastErrorCode:
     CONFIGURATION: 'Forecast dispatch configuration is incomplete.'
@@ -238,14 +238,14 @@ en:
     TRANSPORT: 'Transport outcome is uncertain; manual review is required.'
     CLAIM_EXPIRED: 'The preparation claim expired before sending.'
     STATE_UPDATE: 'The delivery state could not be confirmed.'
-    ACCESS: 'The household owner is not currently authorized for budget access.'
+    ACCESS: 'The budget owner is not currently authorized for budget access.'
     DISPATCH: 'Forecast dispatch stopped before it could complete.'
     UNKNOWN: 'Review the delivery status.'
 
   Clesson\Silverstripe\HouseholdBudget\Models\BudgetForecastAccountSetting:
     SINGULARNAME: 'Account forecast setting'
     PLURALNAME: 'Account forecast settings'
-    ACCOUNT_INVALID: 'Select an account linked to this household owner.'
+    ACCOUNT_INVALID: 'Select an account linked to this budget owner.'
     PAIR_INVALID: 'This account already has a forecast setting.'
 
   Clesson\Silverstripe\HouseholdBudget\Models\BudgetForecastDelivery:
@@ -276,15 +276,15 @@ en:
     RESULT_TRANSPORT: 'Transport outcome is uncertain; manual review is required.'
     RESULT_CLAIM_EXPIRED: 'The preparation claim expired before sending.'
     RESULT_STATE_UPDATE: 'The delivery state could not be confirmed.'
-    RESULT_ACCESS: 'The household owner is not currently authorized for budget access.'
+    RESULT_ACCESS: 'The budget owner is not currently authorized for budget access.'
     RESULT_DISPATCH: 'Forecast dispatch stopped before it could complete.'
 
   Clesson\Silverstripe\HouseholdBudget\Forecasts\BudgetForecastEmailViewData:
     ALL_ACCOUNTS: 'All own accounts'
-    SUBJECT: 'Household forecast for {month} — {scope}'
+    SUBJECT: 'Budget forecast for {month} — {scope}'
     GREETING: 'Hello,'
     GREETING_NAME: 'Hello {name},'
-    NO_BOOKINGS: 'No bookings are recorded for this month. Zero values do not mean that the household has no costs.'
+    NO_BOOKINGS: 'No bookings are recorded for this month. Zero values do not mean that there are no costs.'
     INCOME: 'Planned income'
     NORMAL_COSTS: 'Normal costs (fixed, variable and periodic)'
     PERIODIC_COSTS: 'Periodic costs in this month'

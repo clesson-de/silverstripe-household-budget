@@ -68,8 +68,8 @@ class BudgetForecastDispatchServiceTest extends SapphireTest
                 $admin = Security::getCurrentUser();
                 Config::modify()->set(MonthlyBudgetForecastTask::class, 'cli_user_email', (string)$admin->Email);
                 foreach ([
-                    ['en_US', 'de_DE', '2026-10-31', 'Alle eigenen Konten', 'Haushaltsprognose'],
-                    ['de_DE', 'en_US', '2026-11-30', 'All own accounts', 'Household forecast'],
+                    ['en_US', 'de_DE', '2026-10-31', 'Alle eigenen Konten', 'Budgetprognose'],
+                    ['de_DE', 'en_US', '2026-11-30', 'All own accounts', 'Budget forecast'],
                 ] as $index => [$technicalLocale, $recipientLocale, $date, $scope, $subject]) {
                     $owner->Locale = $recipientLocale;
                     $owner->write();
@@ -213,7 +213,7 @@ class BudgetForecastDispatchServiceTest extends SapphireTest
         self::assertTrue($repository->beginSending($claim, $earlier, 15));
         $logger = $this->createMock(LoggerInterface::class);
         $logger->expects(self::exactly(2))->method('error')->with(
-            'Monthly household forecast delivery failed or was skipped.',
+            'Monthly budget forecast delivery failed or was skipped.',
             [
                 'household_budget_id' => (int)$budget->ID,
                 'delivery_id' => $claim['id'],
@@ -467,7 +467,7 @@ class BudgetForecastDispatchServiceTest extends SapphireTest
     }
 
     /**
-     * Creates an owner with explicit household access and a linked member email.
+     * Creates an owner with explicit budget planning access and a linked member email.
      */
     private function prepareOwner(): Member
     {
@@ -475,7 +475,7 @@ class BudgetForecastDispatchServiceTest extends SapphireTest
         $owner->Email = 'owner@example.test';
         $owner->Locale = 'en_US';
         $owner->write();
-        $group = Group::create(['Title' => 'Household forecast recipients']);
+        $group = Group::create(['Title' => 'Budget forecast recipients']);
         $group->write();
         Permission::grant((int)$group->ID, HouseholdBudgetPermission::ACCESS);
         $owner->Groups()->add($group);

@@ -42,7 +42,7 @@ final class BudgetForecastInsight
             self::NO_BOOKINGS => _t(__CLASS__ . '.NO_BOOKINGS', 'No bookings are recorded for this month'),
             self::VARIABLE_CHECK => _t(__CLASS__ . '.VARIABLE_CHECK', 'Review variable bookings'),
             self::VARIABLE_INSUFFICIENT => _t(__CLASS__ . '.VARIABLE_INSUFFICIENT', 'Variable bookings alone do not cover the deficit'),
-            self::TRANSFERS_NEUTRAL => _t(__CLASS__ . '.TRANSFERS_NEUTRAL', 'Transfers are not household costs'),
+            self::TRANSFERS_NEUTRAL => _t(__CLASS__ . '.TRANSFERS_NEUTRAL', 'Transfers are not costs'),
         ];
     }
 

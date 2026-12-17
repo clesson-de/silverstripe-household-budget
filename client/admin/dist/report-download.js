@@ -8,7 +8,7 @@
     }
 
     function safeFilename(startMonth, endMonth) {
-        return ('haushaltsbericht-' + startMonth + '-bis-' + endMonth + '.pdf')
+        return ('budgetbericht-' + startMonth + '-bis-' + endMonth + '.pdf')
             .replace(/[^a-z0-9.-]/gi, '-')
             .slice(0, 80);
     }

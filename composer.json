@@ -1,11 +1,11 @@
 {
     "name": "clesson-de/silverstripe-household-budget",
-    "description": "Track household income and recurring expenses in Silverstripe.",
+    "description": "Plan budgets with recurring income and expenses in Silverstripe.",
     "type": "silverstripe-vendormodule",
     "license": "BSD-3-Clause",
     "keywords": [
         "silverstripe",
-        "household budget",
+        "budget planning",
         "income",
         "expenses"
     ],

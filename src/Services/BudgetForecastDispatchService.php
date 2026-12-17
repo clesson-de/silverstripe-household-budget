@@ -86,7 +86,7 @@ final class BudgetForecastDispatchService
     }
 
     /**
-     * Selects only enabled personal household workspaces.
+     * Selects only enabled personal budget workspaces.
      *
      * @return list<HouseholdBudget>
      */
@@ -442,7 +442,7 @@ final class BudgetForecastDispatchService
         string $scope,
         string $code
     ): void {
-        $this->logger->error('Monthly household forecast delivery failed or was skipped.', [
+        $this->logger->error('Monthly budget forecast delivery failed or was skipped.', [
             'household_budget_id' => (int)$budget->ID,
             'delivery_id' => $deliveryID,
             'target_month' => $month,

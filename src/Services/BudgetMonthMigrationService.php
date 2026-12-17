@@ -41,6 +41,6 @@ class BudgetMonthMigrationService
                 . ' AND "' . $old . '" IS NOT NULL'
         );
         DB::get_schema()->renameField($table, $old, '_migrated_' . $old);
-        DB::alteration_message('Migrated household budget ' . $old . ' to ' . $new, 'changed');
+        DB::alteration_message('Migrated budget plan ' . $old . ' to ' . $new, 'changed');
     }
 }

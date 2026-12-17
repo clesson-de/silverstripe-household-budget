@@ -51,7 +51,7 @@ class BudgetForecastAccountSetting extends DataObject
     }
 
     /**
-     * Validates required relations, ownership and the unique household/account pair.
+     * Validates required relations, ownership and the unique budget/account pair.
      */
     public function validate(): ValidationResult
     {
@@ -59,7 +59,7 @@ class BudgetForecastAccountSetting extends DataObject
         $budget = $this->HouseholdBudget();
         $account = $this->Account();
         if (!$budget->exists() || !$account->exists() || !$this->accountBelongsToOwner($budget, $account)) {
-            $result->addError(_t(__CLASS__ . '.ACCOUNT_INVALID', 'Select an account linked to this household owner.'));
+            $result->addError(_t(__CLASS__ . '.ACCOUNT_INVALID', 'Select an account linked to this budget owner.'));
         }
         if ($this->duplicateExists()) {
             $result->addError(_t(__CLASS__ . '.PAIR_INVALID', 'This account already has a forecast setting.'));
@@ -93,7 +93,7 @@ class BudgetForecastAccountSetting extends DataObject
     }
 
     /**
-     * Only the household owner can view a setting for a currently linked account.
+     * Only the budget owner can view a setting for a currently linked account.
      */
     public function canView($member = null): bool
     {
@@ -125,7 +125,7 @@ class BudgetForecastAccountSetting extends DataObject
     }
 
     /**
-     * Checks whether another persisted setting uses the same household and account.
+     * Checks whether another persisted setting uses the same budget and account.
      */
     private function duplicateExists(): bool
     {

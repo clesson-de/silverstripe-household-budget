@@ -78,7 +78,7 @@ class HouseholdBudgetReportControllerTest extends SapphireTest
         ])));
         self::assertSame(200, $response->getStatusCode());
         self::assertSame('application/pdf', $response->getHeader('Content-Type'));
-        self::assertStringContainsString('attachment; filename="haushaltsbericht-2026-01-bis-2026-01.pdf"', $response->getHeader('Content-Disposition'));
+        self::assertStringContainsString('attachment; filename="budgetbericht-2026-01-bis-2026-01.pdf"', $response->getHeader('Content-Disposition'));
         self::assertStringContainsString('no-store', $response->getHeader('Cache-Control'));
         self::assertStringStartsWith('%PDF-', $response->getBody());
     }

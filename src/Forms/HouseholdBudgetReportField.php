@@ -53,12 +53,12 @@ final class HouseholdBudgetReportField extends LiteralField
     private function labels(): array
     {
         return [
-            'Title' => _t(__CLASS__ . '.TITLE', 'Household budget report'),
-            'Description' => _t(__CLASS__ . '.DESCRIPTION', 'Create a private PDF from your recorded household budget bookings.'),
+            'Title' => _t(__CLASS__ . '.TITLE', 'Budget report'),
+            'Description' => _t(__CLASS__ . '.DESCRIPTION', 'Create a private PDF from your recorded budget bookings.'),
             'StartMonthLabel' => _t(__CLASS__ . '.START_MONTH', 'Start month'),
             'EndMonthLabel' => _t(__CLASS__ . '.END_MONTH', 'End month'),
             'AccountsLabel' => _t(__CLASS__ . '.ACCOUNTS', 'Bank accounts'),
-            'SubmitLabel' => _t(__CLASS__ . '.DOWNLOAD', 'Download household report'),
+            'SubmitLabel' => _t(__CLASS__ . '.DOWNLOAD', 'Download budget report'),
             'NoAccounts' => _t(__CLASS__ . '.NO_ACCOUNTS', 'Link a bank account to your contact before creating a report.'),
             'SelectAccountError' => _t(__CLASS__ . '.SELECT_ACCOUNT_ERROR', 'Select at least one bank account.'),
             'InvalidRangeError' => _t(__CLASS__ . '.INVALID_RANGE', 'Enter a valid inclusive month range.'),

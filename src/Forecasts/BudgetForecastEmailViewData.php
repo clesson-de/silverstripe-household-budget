@@ -48,7 +48,7 @@ final class BudgetForecastEmailViewData
             'Month' => $monthLabel,
             'Scope' => $this->scopeLabel(),
             'NoBookings' => in_array(BudgetForecastInsight::NO_BOOKINGS, $codes, true),
-            'NoBookingsMessage' => _t(__CLASS__ . '.NO_BOOKINGS', 'No bookings are recorded for this month. Zero values do not mean that the household has no costs.'),
+            'NoBookingsMessage' => _t(__CLASS__ . '.NO_BOOKINGS', 'No bookings are recorded for this month. Zero values do not mean that there are no costs.'),
             'IncomeLabel' => _t(__CLASS__ . '.INCOME', 'Planned income'),
             'Income' => $this->money($month->incomeCents),
             'NormalCostsLabel' => _t(__CLASS__ . '.NORMAL_COSTS', 'Normal costs (fixed, variable and periodic)'),
@@ -99,7 +99,7 @@ final class BudgetForecastEmailViewData
      */
     private function subject(string $month): string
     {
-        return _t(__CLASS__ . '.SUBJECT', 'Household forecast for {month} — {scope}', [
+        return _t(__CLASS__ . '.SUBJECT', 'Budget forecast for {month} — {scope}', [
             'month' => $month,
             'scope' => $this->scopeLabel(),
         ]);

@@ -86,7 +86,7 @@ class HouseholdBudget extends DataObject
     public function populateDefaults(): void
     {
         parent::populateDefaults();
-        $this->Title = _t(__CLASS__ . '.SINGULARNAME', 'Household budget');
+        $this->Title = _t(__CLASS__ . '.SINGULARNAME', 'Budget plan');
         $this->OwnerID = Security::getCurrentUser()?->ID ?? 0;
         $this->ForecastEmailsEnabled = false;
         $this->CombinedForecastEmailEnabled = false;
@@ -99,7 +99,7 @@ class HouseholdBudget extends DataObject
     {
         $result = parent::validate();
         if (!$this->Owner()->exists()) {
-            $result->addError(_t(__CLASS__ . '.OWNER_REQUIRED', 'A household budget requires an owner.'));
+            $result->addError(_t(__CLASS__ . '.OWNER_REQUIRED', 'A budget plan requires an owner.'));
         }
         return $result;
     }
@@ -247,10 +247,10 @@ class HouseholdBudget extends DataObject
         /** @var HintField $reportHintField */
         $reportHintField = HintField::create(
             'ReportHint',
-            _t(__CLASS__ . '.REPORT_HINT_TITLE', 'Creating a household report'),
+            _t(__CLASS__ . '.REPORT_HINT_TITLE', 'Creating a budget report'),
             Convert::raw2xml(_t(
                 __CLASS__ . '.REPORT_HINT',
-                'Create a PDF overview of income, household costs, balance, monthly development and cost categories. Select a start and end month; both months are included, and the period may span multiple years. Then select at least one of your linked accounts and click "Download household report". All accounts are initially selected. The PDF is downloaded directly; you do not need to save the CMS form. Transfers are shown separately and do not affect costs or balance. Reports use the currently recorded planned bookings, including for past periods, not actual bank transactions or account balances.'
+                'Create a PDF overview of income, costs, balance, monthly development and cost categories. Select a start and end month; both months are included, and the period may span multiple years. Then select at least one of your linked accounts and click "Download budget report". All accounts are initially selected. The PDF is downloaded directly; you do not need to save the CMS form. Transfers are shown separately and do not affect costs or balance. Reports use the currently recorded planned bookings, including for past periods, not actual bank transactions or account balances.'
             ))
         );
         $fields->addFieldToTab('Root.Report', $reportHintField);

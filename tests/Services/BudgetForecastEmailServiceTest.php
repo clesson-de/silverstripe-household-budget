@@ -61,8 +61,8 @@ class BudgetForecastEmailServiceTest extends SapphireTest
         $previousLocale = i18n::get_locale();
         try {
             foreach ([
-                ['en_US', 'de_DE', 'Alle eigenen Konten', 'Haushaltsprognose'],
-                ['de_DE', 'en_US', 'All own accounts', 'Household forecast'],
+                ['en_US', 'de_DE', 'Alle eigenen Konten', 'Budgetprognose'],
+                ['de_DE', 'en_US', 'All own accounts', 'Budget forecast'],
             ] as [$technicalLocale, $recipientLocale, $scope, $subject]) {
                 i18n::set_locale($technicalLocale);
                 $member = Member::create(['Email' => 'owner@example.test', 'Locale' => $recipientLocale]);
@@ -113,7 +113,7 @@ class BudgetForecastEmailServiceTest extends SapphireTest
             self::assertSame([], $prepared->getCc());
             self::assertSame([], $prepared->getBcc());
             self::assertCount(1, $prepared->getAttachments());
-            self::assertSame('household-forecast-2026-11.pdf', $prepared->getAttachments()[0]->getFilename());
+            self::assertSame('budget-forecast-2026-11.pdf', $prepared->getAttachments()[0]->getFilename());
             self::assertSame('%PDF-', substr((string)$prepared->getAttachments()[0]->getBody(), 0, 5));
             self::assertStringContainsString('Largest upcoming planned expenses', (string)$prepared->getHtmlBody());
             self::assertStringContainsString('Largest upcoming planned expenses', (string)$prepared->getTextBody());

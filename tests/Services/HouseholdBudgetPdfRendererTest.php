@@ -57,7 +57,7 @@ class HouseholdBudgetPdfRendererTest extends SapphireTest
         i18n::set_locale('de_DE');
         $report = $this->reportWithEntries(1);
         $html = (new BudgetReportViewData('de_DE'))->overviewTemplate($report);
-        self::assertStringContainsString('Haushaltsbericht', $html);
+        self::assertStringContainsString('Budgetbericht', $html);
         self::assertStringContainsString('Überschuss / Defizit', $html);
         self::assertStringContainsString('kein Kontoauszug', $html);
         self::assertStringContainsString('aktuellen Buchungsstand', $html);
@@ -65,7 +65,7 @@ class HouseholdBudgetPdfRendererTest extends SapphireTest
         self::assertStringContainsString('Zeitraum:', $html);
         self::assertStringContainsString('Erstellt am:', $html);
         self::assertStringNotContainsString('1. Januar', $html);
-        self::assertStringContainsString('Regulärer monatlicher Haushaltsbedarf', $html);
+        self::assertStringContainsString('Regulärer monatlicher Finanzbedarf', $html);
     }
 
     /**

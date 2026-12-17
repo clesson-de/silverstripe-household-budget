@@ -26,8 +26,8 @@ use Throwable;
 final class MonthlyBudgetForecastTask extends BuildTask
 {
     protected static string $commandName = 'monthly-household-budget-forecast';
-    protected string $title = 'Send monthly household forecasts';
-    protected static string $description = 'Processes opted-in household forecast emails on the last calendar day only.';
+    protected string $title = 'Send monthly budget forecasts';
+    protected static string $description = 'Processes opted-in budget forecast emails on the last calendar day only.';
 
     /** @config */
     private static ?string $cli_user_email = null;
@@ -89,7 +89,7 @@ final class MonthlyBudgetForecastTask extends BuildTask
     private function logTaskFailure(): void
     {
         Injector::inst()->get(LoggerInterface::class)->error(
-            'Monthly household forecast task failed before completing its summary.',
+            'Monthly budget forecast task failed before completing its summary.',
             ['error_code' => BudgetForecastErrorCode::DISPATCH]
         );
     }

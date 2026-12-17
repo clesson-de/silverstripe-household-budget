@@ -37,7 +37,7 @@ final class BudgetForecastErrorCode
             self::TRANSPORT => _t(__CLASS__ . '.TRANSPORT', 'Transport outcome is uncertain; manual review is required.'),
             self::CLAIM_EXPIRED => _t(__CLASS__ . '.CLAIM_EXPIRED', 'The preparation claim expired before sending.'),
             self::STATE_UPDATE => _t(__CLASS__ . '.STATE_UPDATE', 'The delivery state could not be confirmed.'),
-            self::ACCESS => _t(__CLASS__ . '.ACCESS', 'The household owner is not currently authorized for budget access.'),
+            self::ACCESS => _t(__CLASS__ . '.ACCESS', 'The budget owner is not currently authorized for budget access.'),
             self::DISPATCH => _t(__CLASS__ . '.DISPATCH', 'Forecast dispatch stopped before it could complete.'),
         ];
     }

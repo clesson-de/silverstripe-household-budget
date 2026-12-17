@@ -24,7 +24,7 @@ use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
 
 /**
- * A monthly recurring household income or expense owned by one member.
+ * A monthly recurring income or expense owned by one member.
  *
  * @property string $Description
  * @property string $Amount

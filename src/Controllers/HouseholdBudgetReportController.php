@@ -128,7 +128,7 @@ final class HouseholdBudgetReportController extends Controller
      */
     private function pdfResponse(string $pdf, BudgetReportPeriod $period): HTTPResponse
     {
-        $filename = 'haushaltsbericht-' . $period->startMonth . '-bis-' . $period->endMonth . '.pdf';
+        $filename = 'budgetbericht-' . $period->startMonth . '-bis-' . $period->endMonth . '.pdf';
         return HTTPResponse::create($pdf, 200)
             ->addHeader('Content-Type', 'application/pdf')
             ->addHeader('Content-Disposition', 'attachment; filename="' . $filename . '"')

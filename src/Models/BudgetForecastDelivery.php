@@ -197,7 +197,7 @@ class BudgetForecastDelivery extends DataObject
     }
 
     /**
-     * Confirms that an account variant still belongs to this household owner.
+     * Confirms that an account variant still belongs to this budget owner.
      */
     private function accountBelongsToOwner(): bool
     {

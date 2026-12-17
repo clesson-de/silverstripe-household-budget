@@ -1,13 +1,13 @@
-# Haushaltsbudget
+# Budgetplanung
 
 `clesson-de/silverstripe-household-budget` ist eine **persönliche
-Haushaltsplanungsanwendung im Silverstripe CMS**, kein Frontend-Modul. Jeder
+Budgetplanungsanwendung im Silverstripe CMS**, kein Frontend-Modul. Jeder
 Benutzer verwaltet in einem eigenen CMS-Bereich wiederkehrende Einnahmen,
 Ausgaben und Umbuchungen auf seinen verknüpften Bankkonten.
 
 Das Modul zeigt, welche Kosten im nächsten Monat anstehen, wie sich Einnahmen
 und Ausgaben über das Jahr verteilen und wie hoch der durchschnittliche
-monatliche Haushaltsbedarf ist.
+monatliche Finanzbedarf ist.
 
 Es stellt keine öffentlichen Seiten bereit und führt weder Bankimporte noch
 Zahlungen aus. Kontostände und tatsächliche Kontobewegungen werden nicht
@@ -73,10 +73,10 @@ zusätzlicher Frontend-Build notwendig.
 
 Pro Benutzer sind folgende Schritte erforderlich:
 
-1. CMS-Zugriff und `CMS_ACCESS_HOUSEHOLD_BUDGET` („Zugriff auf Haushaltsbudget“) erteilen.
+1. CMS-Zugriff und `CMS_ACCESS_HOUSEHOLD_BUDGET` („Zugriff auf die Budgetplanung“) erteilen.
 2. Das Benutzerkonto über das Kontaktmodul mit einem Kontakt verknüpfen.
 3. Dem Kontakt mindestens ein Bankkonto zuordnen.
-4. Den Haushaltsbereich öffnen; der private Arbeitsbereich entsteht beim ersten Zugriff.
+4. Den Bereich Budgetplanung öffnen; der private Arbeitsbereich entsteht beim ersten Zugriff.
 
 Die Kontozuordnung erfolgt über `$member->Contact()->ID` und `BankAccount.ContactID`.
 Ohne Kontaktverknüpfung dürfen keine unzugeordneten Konten angeboten werden.
@@ -94,17 +94,17 @@ Monatsgrenzen werden bei späteren Builds nicht wiederhergestellt.
 
 | Rolle / Datensatz | Berechtigung |
 | --- | --- |
-| Benutzer mit Haushalts-CMS-Zugriff | Eigener Arbeitsbereich, eigene Buchungen, verknüpfte Bankkonten und Berichte. |
+| Benutzer mit CMS-Zugriff auf die Budgetplanung | Eigener Arbeitsbereich, eigene Buchungen, verknüpfte Bankkonten und Berichte. |
 | Eigentümer einer Buchung | Eigene Buchung ansehen, bearbeiten und löschen. |
-| Eigentümer des Haushaltsplans | Eigene Prognoseeinstellungen ändern; der Arbeitsbereich selbst ist im Modul nicht löschbar. |
-| Andere Benutzer, auch Administratoren | Keine Eigentümer-Übersteuerung zum Zugriff auf fremde Haushaltspläne, Buchungen oder persönliche Prognoseeinstellungen. |
+| Eigentümer der Budgetplanung | Eigene Prognoseeinstellungen ändern; der Arbeitsbereich selbst ist im Modul nicht löschbar. |
+| Andere Benutzer, auch Administratoren | Keine Eigentümer-Übersteuerung zum Zugriff auf fremde Budgetplanungen, Buchungen oder persönliche Prognoseeinstellungen. |
 | Eigentümer eines Versandnachweises | Eigenen technischen Status lesen; keine Anlage, Bearbeitung oder Löschung im CMS. |
 | Konfigurierter technischer ADMIN-Benutzer | Zentralen Task starten, der aktivierte Empfänger getrennt verarbeitet und technische Versandnachweise aktualisiert. |
-| Anonyme Besucher | Kein Zugriff auf Haushaltsansichten oder Berichte. |
+| Anonyme Besucher | Kein Zugriff auf Budgetansichten oder Berichte. |
 
-`ADMIN` macht Haushaltsdaten nicht automatisch zu gemeinsam nutzbaren Daten.
+`ADMIN` macht Budgetdaten nicht automatisch zu gemeinsam nutzbaren Daten.
 Die zentrale Verarbeitung im Versandtask ist eine bewusste technische Ausnahme,
-keine zusätzliche Oberfläche zum Durchsuchen fremder Haushalte.
+keine zusätzliche Oberfläche zum Durchsuchen fremder Budgetplanungen.
 
 Diese Regeln gelten **auf Anwendungsebene**. Sie verschlüsseln die Daten nicht
 gegenüber Hostingbetreibern oder Personen mit Datenbank-, Code-, Dateisystem-,
@@ -112,7 +112,7 @@ Backup- oder Mailserverzugriff. Eigene Erweiterungen müssen Eigentümer- und
 Kontofilter ausdrücklich beibehalten: Rohe ORM-Abfragen führen nicht automatisch
 `canView()` aus.
 
-PDF-Downloads erfordern Anmeldung, Haushaltsberechtigung, POST, gültiges
+PDF-Downloads erfordern Anmeldung, Berechtigung für die Budgetplanung, POST, gültiges
 SecurityToken und eigene Konto-IDs. Sie werden privat mit No-store-Headern
 zurückgegeben und nicht als öffentliche Assets gespeichert. Mailanhänge
 entstehen ebenfalls im Speicher; Kopien liegen anschließend jedoch in der
@@ -138,7 +138,7 @@ von Jahresbelastungen.
 | `TRANSFER` | Umbuchung/Rücklage | Nein; separat und neutral. |
 
 Saldo = Einnahmen minus alle vier Ausgabenarten. Der normale monatliche
-Haushaltsbedarf ergibt sich aus `FIXED + VARIABLE + PERIODIC`, geteilt durch
+Finanzbedarf ergibt sich aus `FIXED + VARIABLE + PERIODIC`, geteilt durch
 **alle Kalendermonate** des Berichtszeitraums, einschließlich leerer Monate.
 Die durchschnittlichen Gesamtkosten enthalten zusätzlich `EXCEPTIONAL`.
 Umbuchungen bleiben neutral und werden blau (`#2093e5`) dargestellt.
@@ -210,7 +210,7 @@ After:
 Clesson\Silverstripe\HouseholdBudget\Tasks\MonthlyBudgetForecastTask:
   cli_user_email: 'vorhandener-admin-benutzer@example.org'
 SilverStripe\Control\Email\Email:
-  admin_email: 'haushalt@example.org'
+  admin_email: 'budget@example.org'
 ```
 
 Beispieladressen ersetzen und anschließend die Konfiguration flushen.
@@ -234,14 +234,14 @@ Ein Schedulerjob wird nicht automatisch angelegt oder aktiviert.
 Der tatsächliche Versand erfolgt **ausschließlich am letzten Kalendertag**.
 An anderen Tagen wird keine Prognosemail verschickt. Nach Mitternacht gibt es
 auch nach Ausfällen keinen Nachversand. Der Task erfordert ADMIN-Autorisierung;
-der Empfänger benötigt weiterhin Haushaltszugriff, gültige Adresse, aktive
+der Empfänger benötigt weiterhin Zugriff auf die Budgetplanung, gültige Adresse, aktive
 Einstellungen und eine gültige eigene Kontoauswahl. Berechtigung, Einstellungen,
 Kontozuordnung und Tagesfenster werden vor der Mailübergabe erneut geprüft.
 
 ### Zuverlässigkeit und Fehler
 
 Eindeutige Versandnachweise und atomare Claims mit Tokenprüfung verhindern
-parallele Verarbeitung derselben Haushalt-/Monat-/Kontovariante.
+parallele Verarbeitung derselben Budget-/Monats-/Kontovariante.
 Erfolgreiche Varianten werden bei erneutem Taskaufruf oder geänderten Buchungen
 nicht nochmals gesendet.
 

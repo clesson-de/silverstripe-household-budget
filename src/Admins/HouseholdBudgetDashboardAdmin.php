@@ -18,7 +18,7 @@ use SilverStripe\ORM\DataObject;
 class HouseholdBudgetDashboardAdmin extends SingleRecordAdmin
 {
     private static string $url_segment = 'household-budget-dashboard';
-    private static string $menu_title = 'Household budget';
+    private static string $menu_title = 'Budget planning';
     private static float $menu_priority = -0.6;
     private static string $menu_icon_class = 'font-icon-menu-reports';
     private static string $model_class = HouseholdBudget::class;
@@ -50,7 +50,7 @@ class HouseholdBudgetDashboardAdmin extends SingleRecordAdmin
     {
         return [
             HouseholdBudgetPermission::ACCESS => [
-                'name' => _t(__CLASS__ . '.ACCESS', 'Access household budget'),
+                'name' => _t(__CLASS__ . '.ACCESS', 'Access budget planning'),
                 'category' => _t(__CLASS__ . '.PERMISSION_CATEGORY', 'CMS Access'),
             ],
         ];

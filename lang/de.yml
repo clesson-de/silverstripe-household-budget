@@ -2,7 +2,7 @@ de:
   Clesson\Silverstripe\HouseholdBudget\Panels\MonthlyBudgetCategoryChartPanel:
     TITLE: 'Monatsvergleich: Einnahmen und Kosten'
   Clesson\Silverstripe\HouseholdBudget\Panels\MonthlyBudgetLineChartPanel:
-    TITLE: 'Jahresverlauf des Haushalts'
+    TITLE: 'Budget im Jahresverlauf'
   Clesson\Silverstripe\HouseholdBudget\Panels\AnnualBudgetRankingPanel:
     TITLE: 'Höchste jährliche Einnahmen und Ausgaben'
   Clesson\Silverstripe\HouseholdBudget\Forms\GridFieldConfig_BudgetEntriesInHouseholdBudget:
@@ -24,8 +24,8 @@ de:
     LAST_EDITED: 'Zuletzt bearbeitet'
 
   Clesson\Silverstripe\HouseholdBudget\Models\BudgetEntry:
-    SINGULARNAME: 'Haushaltsbuchung'
-    PLURALNAME: 'Haushaltsbuchungen'
+    SINGULARNAME: 'Planbuchung'
+    PLURALNAME: 'Planbuchungen'
     DESCRIPTION: 'Bezeichnung'
     AMOUNT: 'Betrag'
     TYPE: 'Buchungsart'
@@ -76,13 +76,13 @@ de:
     DECEMBER: 'Dezember'
 
   Clesson\Silverstripe\HouseholdBudget\Admins\HouseholdBudgetDashboardAdmin:
-    MENUTITLE: 'Haushaltsbudget'
-    ACCESS: 'Zugriff auf das Haushaltsbudget'
+    MENUTITLE: 'Budgetplanung'
+    ACCESS: 'Zugriff auf die Budgetplanung'
     PERMISSION_CATEGORY: 'CMS-Zugriff'
 
   Clesson\Silverstripe\HouseholdBudget\Models\HouseholdBudget:
-    SINGULARNAME: 'Haushaltsbudget'
-    PLURALNAME: 'Haushaltsbudgets'
+    SINGULARNAME: 'Budgetplanung'
+    PLURALNAME: 'Budgetplanungen'
     TITLE: 'Titel'
     DASHBOARD: 'Dashboard'
     ENTRIES: 'Buchungen'
@@ -90,8 +90,8 @@ de:
     MONTHLY_DETAILS_HINT_TITLE: 'So nutzen Sie die Monatsdetails'
     MONTHLY_DETAILS_HINT: 'Hier sehen Sie die geplanten Einnahmen, Ausgaben und den Saldo eines Monats. Wählen Sie Jahr, Monat und die einzubeziehenden Konten aus; die Ansicht aktualisiert sich automatisch. Einnahmen und Ausgaben werden getrennt mit ihren Summen aufgelistet. Umbuchungen werden separat angezeigt und beeinflussen den Saldo nicht. Die Angaben beruhen auf Ihren Planbuchungen, nicht auf tatsächlichen Kontobewegungen oder Kontoständen. Buchungen können Sie unter Administration → Buchungen hinzufügen oder bearbeiten.'
     REPORT: 'Bericht / PDF'
-    REPORT_HINT_TITLE: 'So erstellen Sie einen Haushaltsbericht'
-    REPORT_HINT: 'Erstellen Sie eine PDF-Übersicht über Einnahmen, Haushaltskosten, Saldo, Monatsentwicklung und Kostenarten. Wählen Sie einen Start- und Endmonat; beide Monate werden einbezogen, auch über Jahresgrenzen hinweg. Wählen Sie anschließend mindestens eines Ihrer verknüpften Konten aus und klicken Sie auf „Haushaltsbericht herunterladen“. Anfangs sind alle Konten ausgewählt. Die PDF-Datei wird direkt heruntergeladen; das CMS-Formular müssen Sie dafür nicht speichern. Umbuchungen werden separat ausgewiesen und beeinflussen weder Kosten noch Saldo. Grundlage sind die aktuell erfassten Planbuchungen – auch für vergangene Zeiträume –, nicht tatsächliche Kontobewegungen oder Kontostände.'
+    REPORT_HINT_TITLE: 'So erstellen Sie einen Budgetbericht'
+    REPORT_HINT: 'Erstellen Sie eine PDF-Übersicht über Einnahmen, Kosten, Saldo, Monatsentwicklung und Kostenarten. Wählen Sie einen Start- und Endmonat; beide Monate werden einbezogen, auch über Jahresgrenzen hinweg. Wählen Sie anschließend mindestens eines Ihrer verknüpften Konten aus und klicken Sie auf „Budgetbericht herunterladen“. Anfangs sind alle Konten ausgewählt. Die PDF-Datei wird direkt heruntergeladen; das CMS-Formular müssen Sie dafür nicht speichern. Umbuchungen werden separat ausgewiesen und beeinflussen weder Kosten noch Saldo. Grundlage sind die aktuell erfassten Planbuchungen – auch für vergangene Zeiträume –, nicht tatsächliche Kontobewegungen oder Kontostände.'
     FORECAST_EMAILS_ENABLED: 'Monatliche Prognose-E-Mails aktivieren'
     COMBINED_FORECAST_EMAIL_ENABLED: 'Eine Prognose für alle eigenen Konten senden'
     ADMINISTRATION: 'Administration'
@@ -102,18 +102,18 @@ de:
     SETTINGS_HINT: 'Aktivieren Sie die monatlichen Prognose-E-Mails mit dem Hauptschalter und wählen Sie anschließend die Konten aus, für die Sie jeweils eine eigene E-Mail erhalten möchten. Zusätzlich können Sie unabhängig von dieser Auswahl eine Gesamtprognose für alle verknüpften Konten aktivieren. Alle E-Mails gehen ausschließlich an die Adresse in Ihrem Benutzerkonto und enthalten eine passende PDF-Datei. Speichern Sie das CMS-Formular, um Ihre Einstellungen zu übernehmen. Wenn Sie den Hauptschalter ausschalten, pausiert der gesamte Versand; Ihre Auswahl bleibt erhalten. Bei eingerichtetem und laufendem technischem Task erfolgt der Versand ausschließlich am letzten Kalendertag in der Anwendungszeitzone für den nächsten Monat; ein späterer Nachversand findet nicht statt. Die Prognosen beruhen auf Ihren aktuellen Planbuchungen, nicht auf tatsächlichen Kontoständen. Die Versandübersicht darunter zeigt die letzten Ergebnisse; eine angenommene E-Mail ist keine Zustellgarantie, und unklare Versandversuche werden nicht automatisch wiederholt.'
     EMAIL_FORECASTS: 'E-Mail-Prognosen'
     SIGN_IN_REQUIRED: 'Sie müssen angemeldet sein.'
-    OWNER_REQUIRED: 'Ein Haushaltsbudget benötigt einen Eigentümer.'
+    OWNER_REQUIRED: 'Eine Budgetplanung benötigt einen Eigentümer.'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\HouseholdBudgetPermission:
-    ACCESS: 'Zugriff auf das Haushaltsbudget'
+    ACCESS: 'Zugriff auf die Budgetplanung'
 
   Clesson\Silverstripe\HouseholdBudget\Forms\HouseholdBudgetReportField:
-    TITLE: 'Haushaltsbericht'
-    DESCRIPTION: 'Erstellen Sie einen privaten PDF-Bericht aus Ihren erfassten Haushaltsbuchungen.'
+    TITLE: 'Budgetbericht'
+    DESCRIPTION: 'Erstellen Sie einen privaten PDF-Bericht aus Ihren erfassten Planbuchungen.'
     START_MONTH: 'Startmonat'
     END_MONTH: 'Endmonat'
     ACCOUNTS: 'Bankkonten'
-    DOWNLOAD: 'Haushaltsbericht herunterladen'
+    DOWNLOAD: 'Budgetbericht herunterladen'
     NO_ACCOUNTS: 'Verknüpfen Sie ein Bankkonto mit Ihrem Kontakt, um einen Bericht zu erstellen.'
     SELECT_ACCOUNT_ERROR: 'Bitte mindestens ein Bankkonto auswählen.'
     INVALID_RANGE: 'Bitte einen gültigen inklusiven Monatszeitraum angeben.'
@@ -121,17 +121,17 @@ de:
     PROCESSING: 'PDF wird erstellt...'
 
   Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportViewData:
-    REPORT_TITLE: 'Haushaltsbericht'
+    REPORT_TITLE: 'Budgetbericht'
     PERIOD: 'Zeitraum'
     CREATED_ON: 'Erstellt am'
     SELECTED_ACCOUNTS: 'Ausgewählte Konten'
-    DISCLAIMER: 'Haushaltsplanung auf Basis der erfassten Buchungen, kein Kontoauszug tatsächlicher Kontobewegungen. Vergangene Zeiträume spiegeln den aktuellen Buchungsstand wider; eine Änderungshistorie wird nicht geführt.'
+    DISCLAIMER: 'Budgetplanung auf Basis der erfassten Buchungen, kein Kontoauszug tatsächlicher Kontobewegungen. Vergangene Zeiträume spiegeln den aktuellen Buchungsstand wider; eine Änderungshistorie wird nicht geführt.'
     AVERAGE_NOTE: 'Durchschnittswerte berücksichtigen alle ausgewählten Kalendermonate. Unregelmäßige Buchungen werden im ausgewählten Monat vollständig und nicht anteilig berücksichtigt.'
     PERIODIC_NOTE: 'Unregelmäßige Buchungen werden im ausgewählten Monat berücksichtigt und fallen nicht zwingend monatlich an.'
     INCOME: 'Einnahmen'
-    TOTAL_EXPENSES: 'Geplante Haushaltskosten'
+    TOTAL_EXPENSES: 'Geplante Kosten'
     BALANCE: 'Überschuss / Defizit'
-    NORMAL_AVERAGE: 'Regulärer monatlicher Haushaltsbedarf'
+    NORMAL_AVERAGE: 'Regulärer monatlicher Finanzbedarf'
     TOTAL_AVERAGE: 'Durchschnittliche Monatskosten einschließlich außergewöhnlicher Ausgaben'
     EXCEPTIONAL: 'Außergewöhnliche Kosten'
     TRANSFERS: 'Umbuchungen / Rücklagen'
@@ -166,7 +166,7 @@ de:
     INVALID_ACCOUNTS: 'Bitte wählen Sie gültige Bankkonten aus Ihrem Profil.'
 
   Clesson\Silverstripe\HouseholdBudget\Panels\MonthlyBudgetPanel:
-    TITLE: 'Monatliche Haushaltsübersicht'
+    TITLE: 'Monatliche Budgetübersicht'
 
   Clesson\Silverstripe\HouseholdBudget\Controllers\MonthlyBudgetController:
     YEAR: 'Jahr'
@@ -191,7 +191,7 @@ de:
     RANKING_LOAD_ERROR: 'Das Jahresranking konnte nicht geladen werden. Die bisherigen Werte bleiben sichtbar.'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\BudgetForecastField:
-    HOUSEHOLD_BUDGET: 'Haushaltsbudget'
+    HOUSEHOLD_BUDGET: 'Budgetplanung'
     ACCOUNT: 'Bankkonto'
     ENABLED: 'Aktiviert'
     FORECAST_EMAILS_ENABLED: 'Monatliche Prognose-E-Mails'
@@ -228,7 +228,7 @@ de:
     NO_BOOKINGS: 'Für diesen Monat sind keine Buchungen erfasst'
     VARIABLE_CHECK: 'Beeinflussbare Buchungen prüfen'
     VARIABLE_INSUFFICIENT: 'Beeinflussbare Buchungen allein decken das Defizit nicht'
-    TRANSFERS_NEUTRAL: 'Umbuchungen sind keine Haushaltskosten'
+    TRANSFERS_NEUTRAL: 'Umbuchungen sind keine Kosten'
 
   Clesson\Silverstripe\HouseholdBudget\Constants\BudgetForecastErrorCode:
     CONFIGURATION: 'Die Versandkonfiguration ist unvollständig.'
@@ -238,14 +238,14 @@ de:
     TRANSPORT: 'Der Transportausgang ist unklar; eine manuelle Prüfung ist erforderlich.'
     CLAIM_EXPIRED: 'Der Vorbereitungsanspruch ist vor dem Versand abgelaufen.'
     STATE_UPDATE: 'Der Versandstatus konnte nicht bestätigt werden.'
-    ACCESS: 'Der Eigentümer ist derzeit nicht zum Zugriff auf das Haushaltsbudget berechtigt.'
+    ACCESS: 'Der Eigentümer ist derzeit nicht zum Zugriff auf die Budgetplanung berechtigt.'
     DISPATCH: 'Der Prognoseversand wurde vor dem Abschluss unterbrochen.'
     UNKNOWN: 'Bitte prüfen Sie den Versandstatus.'
 
   Clesson\Silverstripe\HouseholdBudget\Models\BudgetForecastAccountSetting:
     SINGULARNAME: 'Kontoprognose-Einstellung'
     PLURALNAME: 'Kontoprognose-Einstellungen'
-    ACCOUNT_INVALID: 'Bitte ein Konto auswählen, das mit dem Eigentümer dieses Haushaltsbudgets verknüpft ist.'
+    ACCOUNT_INVALID: 'Bitte ein Konto auswählen, das mit dem Eigentümer dieser Budgetplanung verknüpft ist.'
     PAIR_INVALID: 'Für dieses Konto ist bereits eine Prognose-Einstellung vorhanden.'
 
   Clesson\Silverstripe\HouseholdBudget\Models\BudgetForecastDelivery:
@@ -276,15 +276,15 @@ de:
     RESULT_TRANSPORT: 'Der Transportausgang ist unklar; eine manuelle Prüfung ist erforderlich.'
     RESULT_CLAIM_EXPIRED: 'Der Vorbereitungsanspruch ist vor dem Versand abgelaufen.'
     RESULT_STATE_UPDATE: 'Der Versandstatus konnte nicht bestätigt werden.'
-    RESULT_ACCESS: 'Der Eigentümer ist derzeit nicht zum Zugriff auf das Haushaltsbudget berechtigt.'
+    RESULT_ACCESS: 'Der Eigentümer ist derzeit nicht zum Zugriff auf die Budgetplanung berechtigt.'
     RESULT_DISPATCH: 'Der Prognoseversand wurde vor dem Abschluss unterbrochen.'
 
   Clesson\Silverstripe\HouseholdBudget\Forecasts\BudgetForecastEmailViewData:
     ALL_ACCOUNTS: 'Alle eigenen Konten'
-    SUBJECT: 'Haushaltsprognose für {month} — {scope}'
+    SUBJECT: 'Budgetprognose für {month} — {scope}'
     GREETING: 'Hallo,'
     GREETING_NAME: 'Hallo {name},'
-    NO_BOOKINGS: 'Für diesen Monat sind keine Buchungen erfasst. Nullwerte bedeuten nicht, dass im Haushalt keine Kosten anfallen.'
+    NO_BOOKINGS: 'Für diesen Monat sind keine Buchungen erfasst. Nullwerte bedeuten nicht, dass keine Kosten anfallen.'
     INCOME: 'Geplante Einnahmen'
     NORMAL_COSTS: 'Reguläre Kosten (fix, beeinflussbar und periodisch)'
     PERIODIC_COSTS: 'Periodische Kosten in diesem Monat'

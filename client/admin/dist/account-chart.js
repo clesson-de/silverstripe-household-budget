@@ -19,7 +19,7 @@
         if (canvas) {
             var chart = canvas._chartInstance;
             if (!chart) {
-                throw new Error('Household budget chart is not initialized.');
+                throw new Error('Budget chart is not initialized.');
             }
             chart.data.datasets.forEach(function (dataset, index) {
                 dataset.data = totals[index].map(function (cents) { return cents / 100; });

@@ -50,7 +50,7 @@ class BudgetForecastAccountSettingTest extends SapphireTest
     }
 
     /**
-     * Rejects duplicate household/account combinations before the database unique index.
+     * Rejects duplicate budget/account combinations before the database unique index.
      */
     public function testDuplicatePairIsRejected(): void
     {

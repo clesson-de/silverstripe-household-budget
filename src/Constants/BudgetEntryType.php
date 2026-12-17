@@ -12,7 +12,7 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetEntryType
 {
-    /** Income does not reduce the household balance. */
+    /** Income does not reduce the budget balance. */
     public const INCOME = 'income';
     /** Recurring fixed expenses. */
     public const FIXED = 'fixed';
@@ -43,7 +43,7 @@ final class BudgetEntryType
     }
 
     /**
-     * Returns costs included in the regular monthly household need.
+     * Returns costs included in the regular monthly need.
      *
      * @return list<string>
      */

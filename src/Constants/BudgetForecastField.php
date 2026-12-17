@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\HouseholdBudget\Constants;
 
 /**
- * Database and form identifiers used by monthly household forecasts.
+ * Database and form identifiers used by monthly budget forecasts.
  *
  * @package Clesson\Silverstripe\HouseholdBudget
  * @subpackage Constants
@@ -39,7 +39,7 @@ final class BudgetForecastField
     public static function options(): array
     {
         return [
-            self::HOUSEHOLD_BUDGET => _t(__CLASS__ . '.HOUSEHOLD_BUDGET', 'Household budget'),
+            self::HOUSEHOLD_BUDGET => _t(__CLASS__ . '.HOUSEHOLD_BUDGET', 'Budget plan'),
             self::ACCOUNT => _t(__CLASS__ . '.ACCOUNT', 'Bank account'),
             self::ENABLED => _t(__CLASS__ . '.ENABLED', 'Enabled'),
             self::FORECAST_EMAILS_ENABLED => _t(__CLASS__ . '.FORECAST_EMAILS_ENABLED', 'Monthly forecast emails'),
