@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Clesson\Silverstripe\HouseholdBudget\Services;
 
 use Clesson\Silverstripe\HouseholdBudget\Constants\BudgetEntryType;
+use Clesson\Silverstripe\HouseholdBudget\Helpers\BundledPdfFonts;
 use Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportMonth;
 use Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportPosition;
 use Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportViewData;
@@ -46,6 +47,7 @@ final class HouseholdBudgetPdfRenderer
     private function document(): HouseholdBudgetPdfDocument
     {
         $pdf = new HouseholdBudgetPdfDocument();
+        $pdf->registerBundledFonts('dejavusans');
         $pdf->SetCreator('Silverstripe Budget Planning');
         $pdf->SetTitle(_t(
             'Clesson\Silverstripe\HouseholdBudget\Reports\BudgetReportViewData.REPORT_TITLE',
@@ -397,6 +399,15 @@ final class HouseholdBudgetPdfRenderer
  */
 final class HouseholdBudgetPdfDocument extends TCPDF
 {
+    use BundledPdfFonts;
+
+    /**
+     * Prints nothing: TCPDF 7 ignores setPrintHeader(false) on pages created by a break inside writeHTML().
+     */
+    public function Header(): void
+    {
+    }
+
     /**
      * Prints a page counter at the bottom of each generated page.
      */

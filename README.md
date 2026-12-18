@@ -75,7 +75,7 @@ Direct runtime dependencies, as declared in `composer.json`:
 | `clesson-de/silverstripe-dashboard` | `^1` | Personal dashboard and panel layout. |
 | `clesson-de/silverstripe-graphing` | `^1` | Chart.js-backed bar and line charts in the CMS. |
 | `clesson-de/silverstripe-hints` | `^1` | Explanatory `HintField` panels in the CMS. |
-| `tecnickcom/tcpdf` | `^6` | Local, in-memory PDF generation. |
+| `tecnickcom/tcpdf` | `^7` | Local, in-memory PDF generation. |
 
 `clesson-de/silverstripe-scheduler` is **optional**: it can run the forecast task,
 but a regular server cron works too. There is no dependency on

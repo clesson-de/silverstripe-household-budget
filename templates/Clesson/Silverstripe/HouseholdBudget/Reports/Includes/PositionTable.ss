@@ -7,9 +7,9 @@
     </tr></thead>
     <tbody><% loop $Rows %>
         <tr>
-            <td>$Description.XML</td><td>$Counterparty.XML</td><td>$Account.XML</td>
-            <td align="right">$Amount.XML</td><td align="right">$Occurrences.XML</td>
-            <td>$Months.XML</td><td align="right">$Total.XML</td>
+            <td width="20%">$Description.XML</td><td width="14%">$Counterparty.XML</td><td width="15%">$Account.XML</td>
+            <td width="12%" align="right">$Amount.XML</td><td width="9%" align="right">$Occurrences.XML</td>
+            <td width="16%">$Months.XML</td><td width="14%" align="right">$Total.XML</td>
         </tr>
     <% end_loop %></tbody>
 </table>

@@ -33,7 +33,7 @@
         "clesson-de/silverstripe-dashboard": "^1",
         "clesson-de/silverstripe-graphing": "^1",
         "clesson-de/silverstripe-hints": "^1",
-        "tecnickcom/tcpdf": "^6"
+        "tecnickcom/tcpdf": "^7"
     },
     "autoload": {
         "psr-4": {
