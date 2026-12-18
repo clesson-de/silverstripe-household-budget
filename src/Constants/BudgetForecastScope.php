@@ -12,7 +12,10 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetForecastScope
 {
+    /** Forecast for a single bank account. */
     public const ACCOUNT = 'account';
+
+    /** Forecast across all bank accounts of the owner. */
     public const OVERALL = 'overall';
 
     /**

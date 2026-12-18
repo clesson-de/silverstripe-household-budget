@@ -12,11 +12,22 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetForecastStatus
 {
+    /** Claimed by a run; forecast and PDF are being created. */
     public const PREPARING = 'preparing';
+
+    /** Handed over to the mail transport, no answer yet. */
     public const SENDING = 'sending';
+
+    /** Accepted by the mail transport, which does not guarantee delivery. */
     public const SENT = 'sent';
+
+    /** Stopped before the handover to the mail transport. */
     public const FAILED = 'failed';
+
+    /** Unknown outcome; never repeated automatically. */
     public const UNCERTAIN = 'uncertain';
+
+    /** Deliberately not sent, for example because access was missing. */
     public const SKIPPED = 'skipped';
 
     /**

@@ -16,7 +16,7 @@ use SilverStripe\Forms\FormField;
 use SilverStripe\Model\ArrayData;
 use SilverStripe\Model\List\ArrayList;
 use SilverStripe\ORM\DataObjectInterface;
-use SilverStripe\Security\Member;
+use SilverStripe\ORM\FieldType\DBHTMLText;
 use SilverStripe\Security\Security;
 use InvalidArgumentException;
 
@@ -43,7 +43,7 @@ final class HouseholdBudgetForecastSettingsField extends FormField
     /**
      * Renders the account and read-only delivery table inside the existing CMS form.
      */
-    public function FieldHolder($properties = [])
+    public function FieldHolder($properties = []): DBHTMLText
     {
         return $this->customise($this->templateData())->renderWith(
             'Clesson\Silverstripe\HouseholdBudget\Forms\HouseholdBudgetForecastSettingsField'

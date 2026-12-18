@@ -12,14 +12,31 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetForecastErrorCode
 {
+    /** The settings needed for sending are incomplete. */
     public const CONFIGURATION = 'configuration';
+
+    /** The owner has no usable email address. */
     public const RECIPIENT = 'recipient';
+
+    /** The selected account is no longer linked to the owner. */
     public const ACCOUNT_SCOPE = 'account_scope';
+
+    /** The forecast or its PDF could not be created. */
     public const PREPARATION = 'preparation';
+
+    /** The mail transport failed, so the outcome is unknown. */
     public const TRANSPORT = 'transport';
+
+    /** The claim ran out before the email was sent. */
     public const CLAIM_EXPIRED = 'claim_expired';
+
+    /** The new delivery state could not be saved reliably. */
     public const STATE_UPDATE = 'state_update';
+
+    /** The owner is not allowed to use the budget planning. */
     public const ACCESS = 'access';
+
+    /** The run stopped unexpectedly before it was complete. */
     public const DISPATCH = 'dispatch';
 
     /**

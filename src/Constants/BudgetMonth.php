@@ -12,17 +12,40 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetMonth
 {
+    /** Two-digit value of January as stored in the recurring months. */
     public const JANUARY = '01';
+
+    /** Two-digit value of February as stored in the recurring months. */
     public const FEBRUARY = '02';
+
+    /** Two-digit value of March as stored in the recurring months. */
     public const MARCH = '03';
+
+    /** Two-digit value of April as stored in the recurring months. */
     public const APRIL = '04';
+
+    /** Two-digit value of May as stored in the recurring months. */
     public const MAY = '05';
+
+    /** Two-digit value of June as stored in the recurring months. */
     public const JUNE = '06';
+
+    /** Two-digit value of July as stored in the recurring months. */
     public const JULY = '07';
+
+    /** Two-digit value of August as stored in the recurring months. */
     public const AUGUST = '08';
+
+    /** Two-digit value of September as stored in the recurring months. */
     public const SEPTEMBER = '09';
+
+    /** Two-digit value of October as stored in the recurring months. */
     public const OCTOBER = '10';
+
+    /** Two-digit value of November as stored in the recurring months. */
     public const NOVEMBER = '11';
+
+    /** Two-digit value of December as stored in the recurring months. */
     public const DECEMBER = '12';
 
     /**

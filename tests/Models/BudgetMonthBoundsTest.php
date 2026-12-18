@@ -10,6 +10,7 @@ use Clesson\Silverstripe\HouseholdBudget\Services\BudgetMonthMigrationService;
 use Clesson\Silverstripe\PaymentAccount\Models\BankAccount;
 use SilverStripe\Dev\SapphireTest;
 use SilverStripe\Forms\TextField;
+use SilverStripe\ORM\DataList;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Member;
 use SilverStripe\Security\Security;
@@ -102,6 +103,8 @@ class BudgetMonthBoundsTest extends SapphireTest
             'UPDATE "' . $table . '" SET "StartDate" = ?, "EndDate" = ? WHERE "ID" = ?',
             ['2026-05-23', '2026-08-15', $entry->ID]
         );
+        // Cached queries keep their result open; SQLite cannot rebuild the table while one is active.
+        DataList::reset();
         (new BudgetMonthMigrationService())->migrate();
         $saved = BudgetEntry::get()->byID($entry->ID);
         $this->assertSame('2026-06', $saved->StartMonth);

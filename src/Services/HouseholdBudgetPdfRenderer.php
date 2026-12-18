@@ -20,9 +20,16 @@ use TCPDF;
  */
 final class HouseholdBudgetPdfRenderer
 {
+    /** RGB colour of transfers in charts. */
     private const TRANSFER_COLOUR = [32, 147, 229];
+
+    /** RGB colour of income in charts. */
     private const INCOME_COLOUR = [40, 167, 69];
+
+    /** RGB colour of costs in charts. */
     private const EXPENSE_COLOUR = [115, 126, 137];
+
+    /** RGB colour of negative balances in charts. */
     private const NEGATIVE_COLOUR = [180, 35, 24];
 
     /**

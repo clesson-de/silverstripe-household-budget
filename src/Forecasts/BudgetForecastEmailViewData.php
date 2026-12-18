@@ -53,7 +53,7 @@ final class BudgetForecastEmailViewData
             'Income' => $this->money($month->incomeCents),
             'NormalCostsLabel' => _t(__CLASS__ . '.NORMAL_COSTS', 'Normal costs (fixed, variable and periodic)'),
             'NormalCosts' => $this->money($month->normalCostsCents),
-            'PeriodicCostsLabel' => _t(__CLASS__ . '.PERIODIC_COSTS', 'Periodic costs'),
+            'PeriodicCostsLabel' => _t(__CLASS__ . '.PERIODIC_COSTS', 'Periodic costs in this month'),
             'PeriodicCosts' => $this->money($month->typeTotals[BudgetEntryType::PERIODIC]),
             'ExceptionalLabel' => _t(__CLASS__ . '.EXCEPTIONAL', 'Exceptional costs'),
             'Exceptional' => $this->money($month->exceptionalCents),

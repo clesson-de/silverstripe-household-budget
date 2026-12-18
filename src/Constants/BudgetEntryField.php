@@ -12,17 +12,40 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetEntryField
 {
+    /** Short text that names the booking. */
     public const DESCRIPTION = 'Description';
+
+    /** Positive amount of a single occurrence. */
     public const AMOUNT = 'Amount';
+
+    /** Transaction type, see BudgetEntryType. */
     public const TYPE = 'Type';
+
+    /** Comma-separated recurring months, see BudgetMonth. */
     public const MONTHS = 'Months';
+
+    /** Optional first month (YYYY-MM) of the recurrence. */
     public const START_MONTH = 'StartMonth';
+
+    /** Optional last month (YYYY-MM) of the recurrence. */
     public const END_MONTH = 'EndMonth';
+
+    /** Relation to the bank account the booking belongs to. */
     public const ACCOUNT = 'Account';
+
+    /** Foreign key of the bank account. */
     public const ACCOUNT_ID = 'AccountID';
+
+    /** Relation to the optional counterparty. */
     public const CONTACT = 'Contact';
+
+    /** Foreign key of the counterparty. */
     public const CONTACT_ID = 'ContactID';
+
+    /** Relation to the member who owns the booking. */
     public const OWNER = 'Owner';
+
+    /** Foreign key of the owning member. */
     public const OWNER_ID = 'OwnerID';
 
     /**

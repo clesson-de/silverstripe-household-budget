@@ -12,23 +12,58 @@ namespace Clesson\Silverstripe\HouseholdBudget\Constants;
  */
 final class BudgetForecastField
 {
+    /** Relation to the budget plan. */
     public const HOUSEHOLD_BUDGET = 'HouseholdBudget';
+
+    /** Foreign key of the budget plan. */
     public const HOUSEHOLD_BUDGET_ID = 'HouseholdBudgetID';
+
+    /** Relation to the bank account of an individual forecast. */
     public const ACCOUNT = 'Account';
+
+    /** Foreign key of the bank account. */
     public const ACCOUNT_ID = 'AccountID';
+
+    /** Whether the forecast for one account is switched on. */
     public const ENABLED = 'Enabled';
+
+    /** Main switch for all forecast emails of a budget plan. */
     public const FORECAST_EMAILS_ENABLED = 'ForecastEmailsEnabled';
+
+    /** Switch for the additional forecast across all own accounts. */
     public const COMBINED_FORECAST_EMAIL_ENABLED = 'CombinedForecastEmailEnabled';
+
+    /** Relation to the settings per account. */
     public const ACCOUNT_FORECAST_SETTINGS = 'AccountForecastSettings';
+
+    /** Relation to the delivery records. */
     public const FORECAST_DELIVERIES = 'ForecastDeliveries';
+
+    /** Month (YYYY-MM) the forecast describes. */
     public const TARGET_MONTH = 'TargetMonth';
+
+    /** Scope of the forecast, see BudgetForecastScope. */
     public const SCOPE = 'Scope';
+
+    /** State of the delivery, see BudgetForecastStatus. */
     public const STATUS = 'Status';
+
+    /** Number of delivery attempts so far. */
     public const ATTEMPT_COUNT = 'AttemptCount';
+
+    /** Token of the run that currently processes the delivery. */
     public const CLAIM_TOKEN = 'ClaimToken';
+
+    /** Time at which a run claimed the delivery. */
     public const CLAIMED_AT = 'ClaimedAt';
+
+    /** Time at which the transport accepted the email. */
     public const SENT_AT = 'SentAt';
+
+    /** Last result code, see BudgetForecastErrorCode. */
     public const LAST_ERROR_CODE = 'LastErrorCode';
+
+    /** Foreign key of the member who owns the budget plan. */
     public const OWNER_ID = 'OwnerID';
 
     /**

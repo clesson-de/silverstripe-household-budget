@@ -234,13 +234,13 @@ changes. Check the PHP/application timezone used by the task process;
 “last calendar day” is evaluated in that timezone.
 
 ```bash
-vendor/bin/sake dev/tasks/monthly-household-budget-forecast
+vendor/bin/sake tasks:monthly-household-budget-forecast
 ```
 
 For example, invoke the task hourly through server cron:
 
 ```cron
-0 * * * * cd /path/to/project && vendor/bin/sake dev/tasks/monthly-household-budget-forecast
+0 * * * * cd /path/to/project && vendor/bin/sake tasks:monthly-household-budget-forecast
 ```
 
 Alternatively select `MonthlyBudgetForecastTask` in the existing scheduler,
