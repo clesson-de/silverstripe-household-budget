@@ -1,14 +1,17 @@
 {
     "name": "clesson-de/silverstripe-household-budget",
-    "description": "Plan budgets with recurring income and expenses in Silverstripe.",
+    "description": "Personal budget planning in Silverstripe CMS: recurring income and expenses per member, with charts and PDF reports.",
     "type": "silverstripe-vendormodule",
-    "license": "BSD-3-Clause",
     "keywords": [
         "silverstripe",
-        "budget planning",
+        "cms",
+        "budget",
+        "personal-finance",
         "income",
         "expenses"
     ],
+    "homepage": "https://github.com/clesson-de/silverstripe-household-budget",
+    "license": "BSD-3-Clause",
     "authors": [
         {
             "name": "Kai Feldmaier",
@@ -16,6 +19,10 @@
             "homepage": "https://clesson.de"
         }
     ],
+    "support": {
+        "issues": "https://github.com/clesson-de/silverstripe-household-budget/issues",
+        "source": "https://github.com/clesson-de/silverstripe-household-budget"
+    },
     "require": {
         "php": "^8.3",
         "silverstripe/framework": "^6",
@@ -34,8 +41,10 @@
         }
     },
     "extra": {
-        "expose": ["client/admin/dist"]
+        "expose": [
+            "client/admin/dist"
+        ]
     },
-    "prefer-stable": true,
-    "minimum-stability": "dev"
+    "minimum-stability": "dev",
+    "prefer-stable": true
 }
